@@ -1,0 +1,33 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Exploder : MonoBehaviour
+{
+    public void Explode(Cube cube)
+    {
+        Collider[] hits = Physics.OverlapSphere(cube.Position, cube.ExplosionRadius);
+
+        foreach (Rigidbody explodableObject in GetExplodableObjects(hits)) 
+        {
+            float distance = Vector3.Distance(explodableObject.transform.position, cube.Position);
+
+            if (distance == 0f)
+                distance = 1f;
+
+            float explosionForce = cube.ExplosionForce / distance;
+
+            explodableObject.AddExplosionForce(explosionForce, transform.position, cube.ExplosionRadius);
+        }
+    }
+
+    private List<Rigidbody> GetExplodableObjects(Collider[] hits)
+    {
+        List<Rigidbody> explodableObjects = new List<Rigidbody>();
+        
+        foreach (Collider hit in hits)
+            if (hit.attachedRigidbody != null)
+                explodableObjects.Add(hit.attachedRigidbody);
+
+        return explodableObjects;
+    }
+}
