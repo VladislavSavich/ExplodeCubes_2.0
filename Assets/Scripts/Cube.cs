@@ -6,8 +6,8 @@ public class Cube : MonoBehaviour
 {
     private float _maximumValueChance = 100f;
     private float _minimumValueChance = 0f;
-    private float _defaultExplosionForceValue = 10000f;
-    private float _defaultExplosionRadiusValue = 10000f;
+    private float _defaultExplosionForceValue = 100f;
+    private float _defaultExplosionRadiusValue = 100f;
     private Renderer _renderer;
     public float ValueSplitChance { get; private set; }
     public float ExplosionRadius { get; private set; }

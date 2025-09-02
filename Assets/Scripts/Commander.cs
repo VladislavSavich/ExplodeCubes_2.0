@@ -7,9 +7,9 @@ public class Commander : MonoBehaviour
     [SerializeField] private Exploder _exploder;
     [SerializeField] private RayCaster _rayCaster;
     [SerializeField] private Spawner _spawner;
-    private float _valueDisappearingChance;
     private int _maxValueChance = 101;
     private int _minValueChance = 0;
+    private float _valueDisappearingChance;
 
     private void OnEnable()
     {
@@ -28,6 +28,7 @@ public class Commander : MonoBehaviour
         if (_valueDisappearingChance <= cube.ValueSplitChance)
         {
             _spawner.SpawnCubes(cube);
+            _exploder.Explode(cube, _spawner.GetChildCubesRigidbodys());
         }
         else 
         {

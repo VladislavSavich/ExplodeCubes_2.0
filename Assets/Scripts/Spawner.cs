@@ -7,6 +7,7 @@ public class Spawner : MonoBehaviour
     [SerializeField] private Cube _cube;
     [SerializeField] private float _scaleReducer;
     [SerializeField] private ColorChanger _colorChanger;
+    private List<Rigidbody> _rigidbodies = new List<Rigidbody>();
     private Vector3 _targetScale;
     private int _cubesCount;
     private int _minValueCubeCount = 2;
@@ -24,6 +25,17 @@ public class Spawner : MonoBehaviour
         {
             Cube cubeClone = Instantiate(cube, cube.Position, Quaternion.identity);
             cubeClone.Init(_colorChanger.GenerateRandomColor(), _targetScale, _newSplitChance);
+            _rigidbodies.Add(cubeClone.Rigidbody);
         }
+    }
+
+    public List<Rigidbody> GetChildCubesRigidbodys()
+    {
+        List<Rigidbody> explodableObjects = new List<Rigidbody>();
+
+        for (int i = 0; i < _rigidbodies.Count; i++)
+            explodableObjects.Add(_rigidbodies[i]);
+
+        return explodableObjects;
     }
 }
