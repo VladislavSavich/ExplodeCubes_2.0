@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class Exploder : MonoBehaviour
 {
+    private float _minimumDistance = 0.01f;
+
     public void Explode(Cube cube)
     {
         Collider[] hits = Physics.OverlapSphere(cube.Position, cube.ExplosionRadius);
@@ -12,7 +14,7 @@ public class Exploder : MonoBehaviour
             float distance = Vector3.Distance(explodableObject.transform.position, cube.Position);
 
             if (distance == 0f)
-                distance = 1f;
+                distance = _minimumDistance;
 
             float explosionForce = cube.ExplosionForce / distance;
 
